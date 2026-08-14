@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://duy7iqoph0gab"]
+
+[ext_resource type="PackedScene" uid="uid://cffjwsdmwck47" path="res://scenes/systems/camera_manager.tscn" id="1_7k8c1"]
+[ext_resource type="PackedScene" uid="uid://42dbc2n0gpl4" path="res://scenes/player/player.tscn" id="1_tsias"]
+[ext_resource type="Texture2D" uid="uid://bft5mtucmm7tf" path="res://icon.svg" id="2_lfyvx"]
+
+[node name="World" type="Node2D" unique_id=790795593]
+
+[node name="CameraManager" parent="." unique_id=685900145 instance=ExtResource("1_7k8c1")]
+
+[node name="Camera2D" parent="CameraManager" index="0" unique_id=6111224 node_paths=PackedStringArray("target")]
+target = NodePath("../../Player")
+
+[node name="Player" parent="." unique_id=2135659550 instance=ExtResource("1_tsias")]
+
+[node name="Idle" parent="Player/StateMachine" parent_id_path=PackedInt32Array(2135659550, 1263485354) index="0" unique_id=1796397548 node_paths=PackedStringArray("aiming_state")]
+aiming_state = NodePath("../Aiming")
+
+[node name="Move" parent="Player/StateMachine" parent_id_path=PackedInt32Array(2135659550, 1263485354) index="1" unique_id=1746000846 node_paths=PackedStringArray("aiming_state")]
+aiming_state = NodePath("../Aiming")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1739420224]
+position = Vector2(474, 264)
+texture = ExtResource("2_lfyvx")
+
+[editable path="CameraManager"]
+[editable path="Player"]

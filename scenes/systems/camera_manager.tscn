@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cffjwsdmwck47"]
+
+[ext_resource type="Script" uid="uid://yl8t18400eyb" path="res://scripts/systems/main_camera.gd" id="1_m48pp"]
+
+[node name="CameraManager" type="Node2D" unique_id=685900145]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=6111224]
+limit_enabled = false
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+script = ExtResource("1_m48pp")

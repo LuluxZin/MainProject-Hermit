@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b0kkhl54mm2wn"]
+
+[ext_resource type="Texture2D" uid="uid://bft5mtucmm7tf" path="res://icon.svg" id="1_fux5x"]
+[ext_resource type="Script" uid="uid://5r7dosxn5kdd" path="res://scripts/player/pistol.gd" id="1_pd0w2"]
+
+[node name="Pistol" type="Marker2D" unique_id=1447066252]
+script = ExtResource("1_pd0w2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1719057425]
+scale = Vector2(1, 0.3515625)
+texture = ExtResource("1_fux5x")

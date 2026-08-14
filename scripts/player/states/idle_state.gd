@@ -1,0 +1,12 @@
+extends State
+
+@export var move_state: State
+@export var aiming_state: State
+func enter_state() -> void:
+	print("idle")
+
+func update(_delta: float) -> void:
+	if Input.get_vector("left", "right", "up", "down") != Vector2.ZERO:
+		switch_state.emit(move_state)
+	if Input.is_action_just_pressed("aim"):
+		switch_state.emit(aiming_state)

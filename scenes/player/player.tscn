@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://42dbc2n0gpl4"]
+
+[ext_resource type="Script" uid="uid://dtrpgfveo7clg" path="res://scripts/player/player.gd" id="1_dovo2"]
+[ext_resource type="PackedScene" uid="uid://b0kkhl54mm2wn" path="res://scenes/player/pistol.tscn" id="2_75vfm"]
+[ext_resource type="Texture2D" uid="uid://bft5mtucmm7tf" path="res://icon.svg" id="2_gmlin"]
+[ext_resource type="Script" uid="uid://cgbu2bjovq7oo" path="res://scripts/systems/state_machine.gd" id="3_p47bc"]
+[ext_resource type="Script" uid="uid://c7y8850plslec" path="res://scripts/player/states/idle_state.gd" id="4_75vfm"]
+[ext_resource type="Script" uid="uid://g70mls4kfedl" path="res://scripts/player/states/move_state.gd" id="5_0owmy"]
+[ext_resource type="Script" uid="uid://cqf8q1yswni8n" path="res://scripts/player/states/aiming_state.gd" id="7_0owmy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(126, 126)
+
+[node name="Player" type="CharacterBody2D" unique_id=2135659550]
+script = ExtResource("1_dovo2")
+
+[node name="Pistol" parent="." unique_id=1447066252 instance=ExtResource("2_75vfm")]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1936537839]
+texture = ExtResource("2_gmlin")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=70299753]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1263485354 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("3_p47bc")
+initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://cgbu2bjovq7oo"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1796397548 node_paths=PackedStringArray("move_state")]
+script = ExtResource("4_75vfm")
+move_state = NodePath("../Move")
+metadata/_custom_type_script = "uid://qh47c28vhssf"
+
+[node name="Move" type="Node" parent="StateMachine" unique_id=1746000846 node_paths=PackedStringArray("idle_state")]
+script = ExtResource("5_0owmy")
+idle_state = NodePath("../Idle")
+metadata/_custom_type_script = "uid://qh47c28vhssf"
+
+[node name="Aiming" type="Node" parent="StateMachine" unique_id=1833598906 node_paths=PackedStringArray("idle_state")]
+script = ExtResource("7_0owmy")
+idle_state = NodePath("../Idle")
+metadata/_custom_type_script = "uid://qh47c28vhssf"
